@@ -126,6 +126,10 @@ function addon:InitDB()
         showPlayerTooltips = true,
         showProgressToast = true,
         showCharPaneButton = true,
+        show3DArrow = true,
+        hideArrowWithTomTom = true,
+        lockArrowPosition = false,
+        arrowScale = 1.0,
         enableAutoTitle = false, -- Отключаемая опция по запросу Ани!
         onlyMissingCriteria = false,
     }

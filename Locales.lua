@@ -49,6 +49,8 @@ local Locales = {
 
         -- Категории
         CAT_ACHIEVEMENT = "Достижения",
+        CAT_TALEBOUND = "Отзвуки мифов (Talebound)",
+        CAT_DELVES = "Вылазки",
         CAT_RAID = "Рейды",
         CAT_DUNGEON = "Подземелья",
         CAT_PVP = "PvP",
@@ -137,8 +139,25 @@ local Locales = {
         SET_SHOW_CHAR_BTN = "Показывать кнопку «TitleCollector» в окне званий персонажа",
         SET_SHOW_PLAYER_TT = "Показывать редкость и источник звания в тултипе игроков",
         SET_SHOW_PROG_TOAST = "Показывать всплывающий тост при скачке прогресса звания (70%+)",
+        SET_SHOW_3D_ARROW = "Показывать подвижную 3D-стрелку навигатора [TC] на экране",
+        SET_TOMTOM_YIELD = "Не дублировать 3D-стрелку, если активна стрелка TomTom",
+        SET_LOCK_ARROW = "Закрепить позицию 3D-стрелки на экране (без перетаскивания)",
+        SET_ARROW_SCALE_LBL = "Масштаб 3D-стрелки:",
+        SET_BTN_TEST_ARROW = "Тест 3D-стрелки (Shift: Сброс)",
         SET_ENABLE_AUTO_TITLE = "Включить модуль автоматической смены званий (Auto-Title)",
         SET_LANG_LABEL = "Язык интерфейса и базы званий:",
+
+        -- 3D-стрелка навигатора [TC]
+        ARROW_TT_HEADER = "|cffffd100Title|r|cff00ccffCollector|r — 3D-навигатор",
+        ARROW_TT_DRAG = "|cffffd100Зажать ЛКМ:|r Переместить стрелку",
+        ARROW_TT_WHEEL_SCALE_FMT = "|cffffd100Ctrl + Колёсико:|r Масштаб (%d%%)",
+        ARROW_TT_NEXT_STEP = "|cffffd100Shift + ЛКМ:|r Следующий шаг маршрута",
+        ARROW_TT_CLEAR = "|cffffd100ПКМ:|r Убрать стрелку и маршрут",
+        ARROW_DEMO_TITLE = "Тест позиции 3D-стрелки",
+        ARROW_DEMO_SUB = "Зажмите ЛКМ для переноса",
+        ARROW_ARRIVED = "На месте!",
+        ARROW_YD_SUFFIX = "м",
+        ARROW_SEC_SUFFIX = "с",
 
         -- Тултип игрока и Тост прогресса
         TT_PLAYER_TITLE_HDR = "|T237537:14:14:0:0|t |cffffd100Title|r|cff00ccffCollector|r:",
@@ -210,6 +229,8 @@ local Locales = {
         DIFF_LEGACY = "Unobtainable (Legacy)",
 
         CAT_ACHIEVEMENT = "Achievements",
+        CAT_TALEBOUND = "Talebound",
+        CAT_DELVES = "Delves",
         CAT_RAID = "Raids",
         CAT_DUNGEON = "Dungeons",
         CAT_PVP = "PvP",
@@ -294,8 +315,24 @@ local Locales = {
         SET_SHOW_CHAR_BTN = "Show 'TitleCollector' button on Character Titles pane",
         SET_SHOW_PLAYER_TT = "Show title rarity & source in player unit tooltips",
         SET_SHOW_PROG_TOAST = "Show pop-up toast banner when title progress advances (70%+)",
+        SET_SHOW_3D_ARROW = "Show movable 3D [TC] navigator arrow on screen",
+        SET_TOMTOM_YIELD = "Auto-hide [TC] 3D arrow when TomTom CrazyArrow is active",
+        SET_LOCK_ARROW = "Lock 3D arrow screen position (prevent dragging)",
+        SET_ARROW_SCALE_LBL = "3D Arrow Scale:",
+        SET_BTN_TEST_ARROW = "Test 3D Arrow (Shift: Reset)",
         SET_ENABLE_AUTO_TITLE = "Enable automatic title switching module (Auto-Title)",
         SET_LANG_LABEL = "UI & Database Language:",
+
+        ARROW_TT_HEADER = "|cffffd100Title|r|cff00ccffCollector|r — 3D Navigator",
+        ARROW_TT_DRAG = "|cffffd100Left-Drag:|r Move arrow",
+        ARROW_TT_WHEEL_SCALE_FMT = "|cffffd100Ctrl + Wheel:|r Scale (%d%%)",
+        ARROW_TT_NEXT_STEP = "|cffffd100Shift + Left-Click:|r Next route step",
+        ARROW_TT_CLEAR = "|cffffd100Right-Click:|r Clear arrow & route",
+        ARROW_DEMO_TITLE = "3D Arrow Position Preview",
+        ARROW_DEMO_SUB = "Drag to reposition",
+        ARROW_ARRIVED = "Arrived!",
+        ARROW_YD_SUFFIX = "yd",
+        ARROW_SEC_SUFFIX = "s",
 
         TT_PLAYER_TITLE_HDR = "|T237537:14:14:0:0|t |cffffd100Title|r|cff00ccffCollector|r:",
         TT_SOURCE_FMT = "   |cffffd100Source:|r %s",

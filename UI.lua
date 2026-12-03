@@ -520,6 +520,8 @@ local function MatchesCategoryFilter(title, filterCat)
     if filterCat == "VENDOR" then
         return c == "VENDOR" or (title.currencyID ~= nil) or (title.itemID ~= nil) or (title.goldCost ~= nil)
     end
+    if filterCat == "TALEBOUND" then return c == "TALEBOUND" or k == "TALEBOUND" end
+    if filterCat == "DELVES" then return c == "DELVES" or k == "DELVES" end
     if filterCat == "RAID" then return c == "RAID" end
     if filterCat == "DUNGEON" then return c == "DUNGEON" end
     if filterCat == "PVP" then return c == "PVP" or k == "PVP RANK" end
@@ -1032,6 +1034,10 @@ function addon:RefreshSettingsPanel()
             cb:SetChecked(s[k] == true)
         end
     end
+    local curScale = (s and type(s.arrowScale) == "number") and s.arrowScale or 1.0
+    for _, b in ipairs(ui.settingsPanel.scaleButtons or {}) do
+        b:SetActiveTab(math.abs(curScale - b.scaleVal) < 0.03)
+    end
 end
 
 function addon:RefreshUI()
@@ -1428,7 +1434,7 @@ function addon:EnsureMainWindow()
     ui.diffBtn = diffBtn
 
     -- Вторая строка мини-фильтров (Категория, Префикс/Суффикс, Сортировка, Можно купить, Избранные)
-    local catOrder = { "ALL", "VENDOR", "ACHIEVEMENT", "RAID", "DUNGEON", "REPUTATION", "QUEST", "EXPLORATION", "PVP", "HOLIDAY", "PROFESSION" }
+    local catOrder = { "ALL", "TALEBOUND", "VENDOR", "DELVES", "ACHIEVEMENT", "RAID", "DUNGEON", "REPUTATION", "QUEST", "EXPLORATION", "PVP", "HOLIDAY", "PROFESSION" }
     local catBtn = CreateCollectorButton(catCont, 118, 22, self:L("FILTER_CAT_ALL"), false)
     catBtn:SetPoint("TOPLEFT", searchBox, "BOTTOMLEFT", 0, -5)
     catBtn:SetScript("OnClick", function(selfBtn, button)
@@ -1772,28 +1778,31 @@ function addon:EnsureMainWindow()
     ui.settingsPanel = setPanel
 
     local setHeader = setPanel:CreateFontString(nil, "OVERLAY", "GameFontNormalLarge")
-    setHeader:SetPoint("TOPLEFT", setPanel, "TOPLEFT", 16, -16)
+    setHeader:SetPoint("TOPLEFT", setPanel, "TOPLEFT", 16, -14)
     setHeader:SetTextColor(1.0, 0.85, 0.20, 1.0)
     setHeader:SetText(self:L("SET_HEADER"))
     setPanel.setHeader = setHeader
 
     local setOptions = {
-        { key = "hideUnobtainable",  lbl = "SET_HIDE_UNOBTAINABLE" },
+        { key = "hideUnobtainable",    lbl = "SET_HIDE_UNOBTAINABLE" },
         { key = "hideOppositeFaction", lbl = "SET_HIDE_OPPOSITE_FAC" },
-        { key = "enableAutoTitle",   lbl = "SET_ENABLE_AUTO_TITLE" },
-        { key = "showGlobalRarity",  lbl = "SET_SHOW_GLOBAL_RARITY" },
-        { key = "showServerRarity",  lbl = "SET_SHOW_SERVER_RARITY" },
-        { key = "scanRealmTitles",   lbl = "SET_SCAN_REALM_CENSUS" },
-        { key = "showPlayerTooltips", lbl = "SET_SHOW_PLAYER_TT" },
-        { key = "showProgressToast", lbl = "SET_SHOW_PROG_TOAST" },
-        { key = "showMinimap",       lbl = "SET_SHOW_MINIMAP" },
-        { key = "showCharPaneButton", lbl = "SET_SHOW_CHAR_BTN" },
+        { key = "show3DArrow",         lbl = "SET_SHOW_3D_ARROW" },
+        { key = "hideArrowWithTomTom", lbl = "SET_TOMTOM_YIELD" },
+        { key = "lockArrowPosition",   lbl = "SET_LOCK_ARROW" },
+        { key = "enableAutoTitle",     lbl = "SET_ENABLE_AUTO_TITLE" },
+        { key = "showGlobalRarity",    lbl = "SET_SHOW_GLOBAL_RARITY" },
+        { key = "showServerRarity",    lbl = "SET_SHOW_SERVER_RARITY" },
+        { key = "scanRealmTitles",     lbl = "SET_SCAN_REALM_CENSUS" },
+        { key = "showPlayerTooltips",  lbl = "SET_SHOW_PLAYER_TT" },
+        { key = "showProgressToast",   lbl = "SET_SHOW_PROG_TOAST" },
+        { key = "showMinimap",         lbl = "SET_SHOW_MINIMAP" },
+        { key = "showCharPaneButton",  lbl = "SET_SHOW_CHAR_BTN" },
     }
     for idx, opt in ipairs(setOptions) do
         local cb = CreateFrame("CheckButton", nil, setPanel, "UICheckButtonTemplate")
-        cb:SetSize(26, 26)
-        cb:SetPoint("TOPLEFT", setPanel, "TOPLEFT", 16, -46 - (idx - 1) * 32)
-        cb.text:SetFontObject("GameFontNormal")
+        cb:SetSize(24, 24)
+        cb:SetPoint("TOPLEFT", setPanel, "TOPLEFT", 16, -42 - (idx - 1) * 29)
+        cb.text:SetFontObject("GameFontNormalSmall")
         cb.text:SetText(self:L(opt.lbl))
         cb.lblKey = opt.lbl
         cb:SetScript("OnClick", function(selfCB)
@@ -1805,12 +1814,65 @@ function addon:EnsureMainWindow()
                 addon.db.settings[opt.key] = checked
                 if opt.key == "showCharPaneButton" and addon.charPaneBtn then
                     addon.charPaneBtn:SetShown(checked)
+                elseif (opt.key == "show3DArrow" or opt.key == "hideArrowWithTomTom" or opt.key == "lockArrowPosition") and addon.RefreshArrowVisibility then
+                    addon:RefreshArrowVisibility()
                 end
             end
             addon:RefreshUI()
         end)
         setPanel.checkboxes[opt.key] = cb
     end
+
+    local arrowCtrlBox = CreateFrame("Frame", nil, setPanel, "BackdropTemplate")
+    arrowCtrlBox:SetPoint("BOTTOMLEFT", setPanel, "BOTTOMLEFT", 16, 12)
+    arrowCtrlBox:SetPoint("BOTTOMRIGHT", setPanel, "BOTTOMRIGHT", -16, 12)
+    arrowCtrlBox:SetHeight(68)
+    ApplyBackdrop(arrowCtrlBox, 0.08, 0.08, 0.10, 0.96, 0.34, 0.28, 0.16, 1.0)
+
+    local scaleLbl = arrowCtrlBox:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
+    scaleLbl:SetPoint("TOPLEFT", arrowCtrlBox, "TOPLEFT", 10, -10)
+    scaleLbl:SetTextColor(1.0, 0.85, 0.25, 1.0)
+    scaleLbl:SetText(self:L("SET_ARROW_SCALE_LBL"))
+    setPanel.scaleLbl = scaleLbl
+
+    setPanel.scaleButtons = {}
+    local scalePresets = { 0.85, 1.00, 1.20, 1.40 }
+    local prevScaleBtn = nil
+    for _, scVal in ipairs(scalePresets) do
+        local sb = CreateCollectorButton(arrowCtrlBox, 56, 22, string.format("%d%%", math.floor(scVal * 100 + 0.5)), false)
+        sb.scaleVal = scVal
+        if not prevScaleBtn then
+            sb:SetPoint("LEFT", scaleLbl, "RIGHT", 10, 0)
+        else
+            sb:SetPoint("LEFT", prevScaleBtn, "RIGHT", 5, 0)
+        end
+        sb:SetScript("OnClick", function()
+            if addon.SetArrowScale then
+                addon:SetArrowScale(scVal)
+            end
+            if addon.ShowArrowDemo then
+                addon:ShowArrowDemo(5.0)
+            end
+        end)
+        table.insert(setPanel.scaleButtons, sb)
+        prevScaleBtn = sb
+    end
+
+    local testArrowBtn = CreateCollectorButton(arrowCtrlBox, 250, 24, self:L("SET_BTN_TEST_ARROW"), true)
+    testArrowBtn:SetPoint("BOTTOMLEFT", arrowCtrlBox, "BOTTOMLEFT", 10, 8)
+    testArrowBtn:SetPoint("BOTTOMRIGHT", arrowCtrlBox, "BOTTOMRIGHT", -10, 8)
+    testArrowBtn:SetScript("OnClick", function()
+        if addon.db and addon.db.settings then
+            addon.db.settings.show3DArrow = true
+            addon:RefreshSettingsPanel()
+        end
+        if IsShiftKeyDown() and addon.ResetArrowPosition then
+            addon:ResetArrowPosition(true)
+        elseif addon.ShowArrowDemo then
+            addon:ShowArrowDemo(8.0)
+        end
+    end)
+    setPanel.testArrowBtn = testArrowBtn
 
     -- 6. Правая панель — Инспектор выбранного звания
     local insp = CreateFrame("Frame", nil, f, "BackdropTemplate")
@@ -2104,11 +2166,16 @@ function addon:ApplyLocaleToStaticUI()
     -- 4. Вкладка Настроек (Settings)
     if ui.settingsPanel then
         if ui.settingsPanel.setHeader then ui.settingsPanel.setHeader:SetText(self:L("SET_HEADER")) end
+        if ui.settingsPanel.scaleLbl then ui.settingsPanel.scaleLbl:SetText(self:L("SET_ARROW_SCALE_LBL")) end
+        if ui.settingsPanel.testArrowBtn then ui.settingsPanel.testArrowBtn:SetText(self:L("SET_BTN_TEST_ARROW")) end
         for _, cb in pairs(ui.settingsPanel.checkboxes or {}) do
             if cb.lblKey and cb.text then
                 cb.text:SetText(self:L(cb.lblKey))
             end
         end
+    end
+    if self.RefreshArrowVisibility then
+        self:RefreshArrowVisibility()
     end
 
     -- 5. Правая панель — Инспектор выбранного звания
@@ -2800,6 +2867,23 @@ SlashCmdList["TITLECOLLECTOR"] = function(msg)
     elseif cmd == "minimap" or cmd == "mm" then
         addon.db.minimap.hide = not addon.db.minimap.hide
         addon:SetupRoundMinimapButton()
+    elseif cmd == "arrow" or string.find(cmd, "^arrow%s+") then
+        local subArg = strtrim(string.gsub(cmd, "^arrow%s*", ""))
+        if subArg == "reset" then
+            if addon.ResetArrowPosition then addon:ResetArrowPosition(true) end
+        elseif subArg == "off" or subArg == "hide" then
+            addon.db.settings.show3DArrow = false
+            if addon.RefreshArrowVisibility then addon:RefreshArrowVisibility() end
+            addon:RefreshUI()
+        elseif subArg == "on" or subArg == "show" then
+            addon.db.settings.show3DArrow = true
+            if addon.ShowArrowDemo then addon:ShowArrowDemo(6.0) end
+            addon:RefreshUI()
+        else
+            addon.db.settings.show3DArrow = true
+            if addon.ShowArrowDemo then addon:ShowArrowDemo(6.0) end
+            addon:RefreshUI()
+        end
     else
         addon:ToggleMainWindow()
     end

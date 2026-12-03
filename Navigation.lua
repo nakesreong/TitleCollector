@@ -17,12 +17,22 @@ function addon:ClearActivePortalRoute()
     if self.portalCompassFrame then
         self.portalCompassFrame:Hide()
     end
+    if self.HideArrowWaypoint then
+        self:HideArrowWaypoint()
+    end
     if _G.TomTom and _G.TomTom.RemoveWaypoint and self.portalTomTomUids then
         for _, uid in ipairs(self.portalTomTomUids) do
             pcall(_G.TomTom.RemoveWaypoint, _G.TomTom, uid)
         end
         wipe(self.portalTomTomUids)
     end
+end
+
+function addon:AdvancePortalRouteStep()
+    local route = self.activePortalRoute
+    if not route or not route.steps or #route.steps <= 1 then return end
+    route.currentStep = ((route.currentStep or 1) % #route.steps) + 1
+    self:ActivateCurrentRouteStep(false)
 end
 
 -- Определение, находится ли игрок прямо сейчас ВНУТРИ Зала порталов столицы
@@ -570,6 +580,9 @@ function addon:ActivateCurrentRouteStep(silent)
     local stepLabel = totalSteps > 1
         and string.format(isEN and "[Step %d/%d] %s" or "[Шаг %d/%d] %s", route.currentStep, totalSteps, step.note or route.targetName)
         or string.format("TitleCollector: %s", route.targetName)
+    local arrowLabel = totalSteps > 1
+        and string.format("%d/%d %s", route.currentStep, totalSteps, step.portalTitle or step.note or route.targetName)
+        or (step.note or route.targetName)
 
     -- Если игрок УЖЕ внутри Зала порталов столицы (00, 00), НЕ ставим уличную метку (48.7, 88.1),
     -- чтобы жёлтый ромбик не разворачивал игрока обратно к выходу из башни!
@@ -582,6 +595,11 @@ function addon:ActivateCurrentRouteStep(silent)
             pcall(C_Map.ClearUserWaypoint)
             self.isSettingWaypoint = false
         end
+        if step.worldX and step.worldY and self.SetArrowRawWorldWaypoint then
+            self:SetArrowRawWorldWaypoint(0, step.worldX, step.worldY, arrowLabel, route.targetName, 8)
+        elseif self.HideArrowWaypoint then
+            self:HideArrowWaypoint()
+        end
         if not silent then
             print(string.format(
                 "|cffffd100[TitleCollector %d/%d]|r |cff00ccff%s|r — %s",
@@ -593,24 +611,31 @@ function addon:ActivateCurrentRouteStep(silent)
         return
     end
 
+    local preferTCArrowOverTomTom = (self.db and self.db.settings and self.db.settings.show3DArrow ~= false and not self.db.settings.hideArrowWithTomTom)
+    local allowTomTomCrazy = not preferTCArrowOverTomTom
+
     if _G.TomTom and _G.TomTom.AddWaypoint then
         local ok, uid = pcall(_G.TomTom.AddWaypoint, _G.TomTom, step.mapID, step.x / 100, step.y / 100, {
-            title = stepLabel, persistent = false, minimap = true, world = true, crazy = true,
+            title = stepLabel, persistent = false, minimap = true, world = true, crazy = allowTomTomCrazy,
         })
         if ok and uid then
             table.insert(self.portalTomTomUids, uid)
-            if _G.TomTom.SetCrazyArrow then
+            if allowTomTomCrazy and _G.TomTom.SetCrazyArrow then
                 pcall(_G.TomTom.SetCrazyArrow, _G.TomTom, uid, 15, stepLabel)
             end
         end
         if step.subMapID and step.subX and step.subY then
             local okSub, uidSub = pcall(_G.TomTom.AddWaypoint, _G.TomTom, step.subMapID, step.subX / 100, step.subY / 100, {
-                title = stepLabel, persistent = false, minimap = true, world = true, crazy = true,
+                title = stepLabel, persistent = false, minimap = true, world = true, crazy = allowTomTomCrazy,
             })
             if okSub and uidSub then
                 table.insert(self.portalTomTomUids, uidSub)
             end
         end
+    end
+
+    if self.SetArrowWaypoint then
+        self:SetArrowWaypoint(step.mapID, step.x, step.y, arrowLabel, route.targetName, 15, step.subMapID, step.subX, step.subY)
     end
 
     if C_Map and C_Map.SetUserWaypoint and _G.UiMapPoint and _G.UiMapPoint.CreateFromCoordinates then
