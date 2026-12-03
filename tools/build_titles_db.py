@@ -242,6 +242,27 @@ CURATED_BY_TITLE = {
     "preyseeker": {
         "achID": 62351, "noZone": True, "difficulty": "SOLO_GRIND",
     },
+    # Patch 12.1.7 — Talebound («Отзвуки мифов» / «Истории Сказителя»)
+    "of the crooked path": {
+        "cat": "Talebound", "achID": 63808, "noZone": True, "difficulty": "SOLO_GRIND",
+        "note_ru": "Режим патча 12.1.7 «Отзвуки мифов» (Истории Сказителя): вступите в решающее сражение в героическом режиме в роли ведьмы (достижение #63808). Обмен наград — у Странствующего ворона возле торговой лавки в Луносвете.",
+        "note_en": "Patch 12.1.7 Talebound mode: face the Final Confrontation in the Tales of the Storyteller on Heroic difficulty as a Witch (Achievement #63808). Visit the Traveling Raven near the Silvermoon Trading Post for rewards.",
+    },
+    "monster hunter": {
+        "cat": "Talebound", "achID": 63804, "noZone": True, "difficulty": "SOLO_GRIND",
+        "note_ru": "Режим патча 12.1.7 «Отзвуки мифов» (Истории Сказителя): вступите в решающее сражение в героическом режиме в роли убийцы (достижение #63804). Обмен наград — у Странствующего ворона возле торговой лавки в Луносвете.",
+        "note_en": "Patch 12.1.7 Talebound mode: face the Final Confrontation in the Tales of the Storyteller on Heroic difficulty as a Slayer (Achievement #63804). Visit the Traveling Raven near the Silvermoon Trading Post for rewards.",
+    },
+    "listener": {
+        "cat": "Talebound", "achID": 64139, "noZone": True, "difficulty": "SOLO_FAST",
+        "note_ru": "Режим патча 12.1.7 «Отзвуки мифов» (Истории Сказителя): найдите и выслушайте все рассказы Сказителя во всех четырёх историях (достижение #64139).",
+        "note_en": "Patch 12.1.7 Talebound mode: find and hear all stories of the Storyteller across the tales (Achievement #64139).",
+    },
+    "of the sacred flame": {
+        "cat": "Talebound", "achID": 63812, "noZone": True, "difficulty": "SOLO_GRIND",
+        "note_ru": "Режим патча 12.1.7 «Отзвуки мифов» (Истории Сказителя): вступите в решающее сражение в героическом режиме в роли инквизитора (достижение #63812). Обмен наград — у Странствующего ворона возле торговой лавки в Луносвете.",
+        "note_en": "Patch 12.1.7 Talebound mode: face the Final Confrontation in the Tales of the Storyteller on Heroic difficulty as an Inquisitor (Achievement #63812). Visit the Traveling Raven near the Silvermoon Trading Post for rewards.",
+    },
 }
 
 FACTION_COORDS = {
@@ -506,6 +527,8 @@ def classify_achievement_category(ach_row_en, cat_by_id):
     desc_low = (ach_row_en.get("Description_lang") or "").lower()
     blob = f"{title_low} {desc_low}"
 
+    if root_id == 15625 or cid in (15625, 15627, 15628, 15631) or "talebound" in joined:
+        return "Talebound"
     if "raid" in joined:
         return "Raid"
     if "dungeon" in joined or root_id == 168:
@@ -514,9 +537,9 @@ def classify_achievement_category(ach_row_en, cat_by_id):
         return "PvP"
     if root_id == 201:
         return "Reputation"
-    if root_id == 96:
+    if root_id == 96 or cid == 15552 or "lorewalking" in joined:
         return "Quest"
-    if root_id == 97:
+    if root_id == 97 or cid == 15605 or "prey" in joined:
         return "Exploration"
     if root_id == 155 or "brawler" in joined or "darkmoon" in joined:
         return "Holiday"
