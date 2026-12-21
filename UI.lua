@@ -1118,7 +1118,7 @@ function addon:EnsureMainWindow()
     logoTex:SetTexture(237537)
     logoTex:SetTexCoord(0.08, 0.92, 0.08, 0.92)
 
-    local verStr = (C_AddOns and C_AddOns.GetAddOnMetadata and C_AddOns.GetAddOnMetadata(addonName, "Version")) or "1.0.1"
+    local verStr = (C_AddOns and C_AddOns.GetAddOnMetadata and C_AddOns.GetAddOnMetadata(addonName, "Version")) or "1.0.4"
     local titleFS = header:CreateFontString(nil, "OVERLAY", "GameFontNormalLarge")
     titleFS:SetPoint("TOPLEFT", logoTex, "TOPRIGHT", 10, -1)
     titleFS:SetText("|cffffd100Title|r|cff00ccffCollector|r |cff888888v" .. verStr .. "|r")

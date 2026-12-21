@@ -1,13 +1,13 @@
 -- =============================================================================
 -- TitlesDB-1.0 — Embedded Title Collector Database (688 titles)
--- Generated automatically by tools/build_titles_db.py on 2026-12-03
+-- Generated automatically by tools/build_titles_db.py on 2026-12-21
 -- Rarity & obtainability powered by Data for Azeroth + Blizzard DB2 (Wago.tools)
 -- =============================================================================
-local MAJOR, MINOR = "TitlesDB-1.0", 2026120312
+local MAJOR, MINOR = "TitlesDB-1.0", 2026122119
 local lib = LibStub and LibStub:NewLibrary(MAJOR, MINOR)
 if not lib then return end
 
-lib.LastUpdated = "2026-12-03"
+lib.LastUpdated = "2026-12-21"
 lib.TotalCount = 688
 lib.Titles = {
     [1] = { dbID=1, maskID=1, nameM_ru="Рядовой %s", nameF_ru="Рядовой %s", nameM_en="Private %s", nameF_en="Private %s", clean_ru="Рядовой", clean_en="Private", isPrefix=true, exp=1, cat="PvP", kind="PvP", difficulty="LEGACY", faction=1, obtainable=false, rarityTier=5, rarity=0.78, achID=5330, achName_ru="Рядовой", achName_en="Private", achDesc_ru="Заработайте 1100 очков рейтинга на рейтинговых полях боя или в рейтинговом блице.", achDesc_en="Earn a rating of 1100 in either Rated Battlegrounds or Rated Battleground Blitz.", icon=236577, note_ru="Заработайте 1100 очков рейтинга на рейтинговых полях боя или в рейтинговом блице. (Более недоступно для получения)", note_en="Earn a rating of 1100 in either Rated Battlegrounds or Rated Battleground Blitz. (No longer obtainable)" },

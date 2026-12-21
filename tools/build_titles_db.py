@@ -408,14 +408,36 @@ DFA_DROP_TRANSLATIONS_RU = {
 }
 
 
-def ensure_cache(force_fetch: bool = False):
+def detect_live_build(default_build: str = "12.1.7.71586") -> str:
+    build_info = r"C:\Program Files (x86)\World of Warcraft\.build.info"
+    if os.path.exists(build_info):
+        try:
+            with open(build_info, "r", encoding="utf-8", errors="replace") as f:
+                lines = [l.strip() for l in f if l.strip()]
+            if len(lines) >= 2:
+                headers = [h.split("!")[0] for h in lines[0].split("|")]
+                ver_idx = headers.index("Version") if "Version" in headers else -1
+                if ver_idx >= 0:
+                    for row in lines[1:]:
+                        cols = row.split("|")
+                        if len(cols) > ver_idx and re.match(r"^\d+\.\d+\.\d+\.\d+$", cols[ver_idx]):
+                            return cols[ver_idx]
+        except Exception:
+            pass
+    return default_build
+
+
+def ensure_cache(force_fetch: bool = False, build: str = None):
     os.makedirs(CACHE_DIR, exist_ok=True)
+    target_build = build or detect_live_build()
     for fname, url in WAGO_FILES.items():
         fpath = os.path.join(CACHE_DIR, fname)
         if not force_fetch and os.path.exists(fpath) and os.path.getsize(fpath) > 500:
             continue
-        print(f"[FETCH] Downloading {fname} from Wago.tools...")
-        req = urllib.request.Request(url, headers={"User-Agent": "TitleCollector-DBBuilder/1.0"})
+        sep = "&" if "?" in url else "?"
+        full_url = f"{url}{sep}build={target_build}" if "wago.tools/db2/" in url else url
+        print(f"[FETCH] Downloading {fname} from Wago.tools (build={target_build})...")
+        req = urllib.request.Request(full_url, headers={"User-Agent": "TitleCollector-DBBuilder/1.0"})
         with urllib.request.urlopen(req, timeout=60) as resp:
             data = resp.read()
         with open(fpath, "wb") as f:
@@ -568,7 +590,11 @@ def classify_achievement_category(ach_row_en, cat_by_id):
 
 def main():
     force_fetch = "--fetch" in sys.argv
-    ensure_cache(force_fetch)
+    build_arg = None
+    for i, a in enumerate(sys.argv):
+        if a == "--build" and i + 1 < len(sys.argv):
+            build_arg = sys.argv[i + 1]
+    ensure_cache(force_fetch, build=build_arg)
 
     char_ru = {int(r["Mask_ID"]): r for r in read_csv_file("CharTitles_ruRU.csv") if r.get("Mask_ID", "").isdigit()}
     char_en = {int(r["Mask_ID"]): r for r in read_csv_file("CharTitles_enUS.csv") if r.get("Mask_ID", "").isdigit()}
