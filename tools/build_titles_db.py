@@ -263,6 +263,32 @@ CURATED_BY_TITLE = {
         "note_ru": "Режим патча 12.1.7 «Отзвуки мифов» (Истории Сказителя): вступите в решающее сражение в героическом режиме в роли инквизитора (достижение #63812). Обмен наград — у Странствующего ворона возле торговой лавки в Луносвете.",
         "note_en": "Patch 12.1.7 Talebound mode: face the Final Confrontation in the Tales of the Storyteller on Heroic difficulty as an Inquisitor (Achievement #63812). Visit the Traveling Raven near the Silvermoon Trading Post for rewards.",
     },
+    # Classic / Cataclysm / Holiday / Midnight verified entrance & hub coordinates
+    "herald of the titans": {
+        "achID": 3316, "mapID": 120, "x": 41.6, "y": 17.8, "difficulty": "GROUP",
+        "note_ru": "Победите Алгалона Наблюдателя в Ульдуаре (Грозовая Гряда, 41.6, 17.8) группой персонажей ровно 30-го уровня с ограничением уровня экипировки.",
+        "note_en": "Defeat Algalon the Observer in Ulduar (The Storm Peaks, 41.6, 17.8) at level 30 within the Herald item level cap.",
+    },
+    "avenger of hyjal": {
+        "achID": 5827, "factionID": 1204, "reqStanding": 8, "mapID": 198, "x": 47.2, "y": 78.0, "difficulty": "SOLO_GRIND",
+        "note_ru": "Достигните Превознесения с фракцией «Хиджальские мстители», зачищая треш и боссов в рейде «Огненные Просторы» (Гора Хиджал, 47.2, 78.0).",
+        "note_en": "Reach Exalted with Avengers of Hyjal by clearing Firelands raid trash and bosses (Mount Hyjal, 47.2, 78.0).",
+    },
+    "the flamebreaker": {
+        "achID": 5879, "mapID": 198, "x": 27.2, "y": 62.5, "difficulty": "SOLO_GRIND",
+        "note_ru": "Мета-достижение ежедневных заданий Огненной Передовой — вход через портал в Святилище Малорна (Гора Хиджал, 27.2, 62.5).",
+        "note_en": "Molten Front daily meta-achievement—enter through the portal at the Sanctuary of Malorne (Mount Hyjal, 27.2, 62.5).",
+    },
+    "merrymaker": {
+        "achID": 1691, "mapID": 87, "x": 33.4, "y": 67.2, "difficulty": "SOLO_FAST",
+        "note_ru": "Мета-достижение «Зимнего Покрова» — главная площадка с Дедушкой Зимой в Стальгорне (33.4, 67.2) или в Оргриммаре (52.4, 77.0).",
+        "note_en": "Feast of Winter Veil meta-achievement—visit Greatfather Winter in Ironforge (33.4, 67.2) or Orgrimmar (52.4, 77.0).",
+    },
+    "brawl star": {
+        "achID": 61467, "mapID": 84, "x": 66.2, "y": 33.4, "difficulty": "SOLO_GRIND",
+        "note_ru": "Завершите все испытания-гамбиты Бойцовской гильдии — вход в Потасовочной «У Бизмо» (Подземный поезд Штормграда, 66.2, 33.4) или на Арене «Морд'Бой» в Оргриммаре.",
+        "note_en": "Complete all Brawler's Guild Challenge Broker Gambits at Bizmo's Brawlpub (Deeprun Tram, Stormwind, 66.2, 33.4) or Brawl'gar Arena (Orgrimmar).",
+    },
 }
 
 FACTION_COORDS = {
@@ -370,6 +396,17 @@ RAID_AND_ZONE_ENTRANCES = {
     "eversong": (2395, 48.0, 46.0),
     "zul'aman": (2437, 45.0, 50.0),
     "voidstorm": (2405, 50.0, 50.0),
+    "ruby life pools": (2022, 60.0, 75.6),
+    "temple of sethraliss": (864, 52.0, 24.8),
+    "march on quel'danas": (2424, 48.0, 46.0),
+    "the voidspire": (2405, 50.0, 50.0),
+    "voidscar arena": (2405, 50.0, 50.0),
+    "the dreamrift": (2413, 53.3, 55.5),
+    "the blinding vale": (2413, 53.3, 55.5),
+    "den of nalorakk": (2437, 45.0, 50.0),
+    "murder row": (2393, 52.5, 25.6),
+    "venomous abyss": (2395, 50.0, 50.0),
+    "altar of fangs": (2437, 45.0, 50.0),
 }
 
 COVENANT_LABELS_RU = {
