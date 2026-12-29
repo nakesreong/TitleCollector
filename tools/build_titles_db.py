@@ -289,6 +289,66 @@ CURATED_BY_TITLE = {
         "note_ru": "Завершите все испытания-гамбиты Бойцовской гильдии — вход в Потасовочной «У Бизмо» (Подземный поезд Штормграда, 66.2, 33.4) или на Арене «Морд'Бой» в Оргриммаре.",
         "note_en": "Complete all Brawler's Guild Challenge Broker Gambits at Bizmo's Brawlpub (Deeprun Tram, Stormwind, 66.2, 33.4) or Brawl'gar Arena (Orgrimmar).",
     },
+    # Argent Tournament (Icecrown) & Iconic Azeroth / Pandaria / Draenor hub coordinates
+    "crusader": {
+        "achID": 2817, "mapID": 118, "x": 74.1, "y": 20.4, "difficulty": "SOLO_GRIND",
+        "note_ru": "Мета-достижение Серебряного турнира: превознесение с Серебряным Авангардом и всеми столицами вашей фракции на Ристалище в Ледяной Короне (74.1, 20.4).",
+        "note_en": "Argent Tournament meta-achievement: Champion all your faction's cities and reach Exalted with the Argent Crusade at the Argent Tournament Grounds in Icecrown (74.1, 20.4).",
+    },
+    "of the exodar": {
+        "achID": 2784, "mapID": 118, "x": 74.1, "y": 20.4, "difficulty": "SOLO_GRIND",
+    },
+    "of darnassus": {
+        "achID": 2783, "mapID": 118, "x": 74.1, "y": 20.4, "difficulty": "SOLO_GRIND",
+    },
+    "of ironforge": {
+        "achID": 2786, "mapID": 118, "x": 74.1, "y": 20.4, "difficulty": "SOLO_GRIND",
+    },
+    "of orgrimmar": {
+        "achID": 2777, "mapID": 118, "x": 74.1, "y": 20.4, "difficulty": "SOLO_GRIND",
+    },
+    "of thunder bluff": {
+        "achID": 2779, "mapID": 118, "x": 74.1, "y": 20.4, "difficulty": "SOLO_GRIND",
+    },
+    "of the undercity": {
+        "achID": 2780, "mapID": 118, "x": 74.1, "y": 20.4, "difficulty": "SOLO_GRIND",
+    },
+    "bloodsail admiral": {
+        "achID": 871, "mapID": 210, "x": 46.7, "y": 95.2, "difficulty": "SOLO_GRIND",
+        "note_ru": "Добейтесь Дружелюбия с Пиратами Кровавого Паруса (фарм стражников Пиратской Бухты) и возьмите задание на флагманском корабле у побережья Мыса Тернистой долины (46.7, 95.2).",
+        "note_en": "Reach Friendly with Bloodsail Buccaneers (farming Booty Bay Bruisers) and complete the Admiral quest on the Bloodsail ship off the Cape of Stranglethorn (46.7, 95.2).",
+    },
+    "the camel-hoarder": {
+        "achID": 5767, "mapID": 249, "x": 50.0, "y": 50.0, "difficulty": "SOLO_GRIND",
+        "note_ru": "Найдите настоящую «Загадочную фигурку верблюда» в Ульдуме (версия Cataclysm у Зидорми), которая перенесёт вас к боссу Дормусу Погонщику верблюдов.",
+        "note_en": "Find the real Mysterious Camel Figurine in Uldum (Cataclysm timeline via Zidormi) to be teleported to Dormus the Camel-Hoarder.",
+    },
+    "master of the ways": {
+        "achID": 7306, "mapID": 376, "x": 53.0, "y": 51.6, "difficulty": "SOLO_GRIND",
+        "note_ru": "Прокачайте все шесть кулинарных путей Пандарии на Полугорье (Долина Четырёх Ветров, 53.0, 51.6).",
+        "note_en": "Max out all six Pandaren Cooking Ways at Halfhill Market (Valley of the Four Winds, 53.0, 51.6).",
+    },
+    "seeker of knowledge": {
+        "achID": 7612, "mapID": 390, "x": 83.2, "y": 29.6, "difficulty": "SOLO_GRIND",
+        "note_ru": "Соберите и восстановите все безупречные археологические артефакты Пандарии — выставка в Обители Мудрости (Вечноцветущий дол, 83.2, 29.6).",
+        "note_en": "Collect and display all Pristine Pandaria archaeology artifacts at the Seat of Knowledge (Vale of Eternal Blossoms, 83.2, 29.6).",
+    },
+    "the stormbreaker": {
+        "achID": 8121, "mapID": 504, "x": 50.0, "y": 50.0, "difficulty": "SOLO_GRIND",
+    },
+    "predator": {
+        "achID": 10334, "mapID": 534, "x": 58.0, "y": 59.8, "difficulty": "SOLO_GRIND",
+        "note_ru": "Достижение «Охотник джунглей» + Кристалл охотника (у торговца Ордена Пробудившихся) и победа над Кемарком в Танаанских джунглях (534).",
+        "note_en": "Earn 'Jungle Stalker', use Master Hunter's Seeking Crystal in Tanaan Jungle, and defeat Xemirkol.",
+    },
+    "of the jungle": {
+        "achID": 10261, "mapID": 534, "x": 58.0, "y": 59.8, "difficulty": "SOLO_GRIND",
+    },
+    "stable master": {
+        "achID": 9540, "mapID": 539, "x": 30.0, "y": 34.0, "difficulty": "SOLO_GRIND",
+        "note_ru": "Завершите все испытания дрессировки маунтов в Хлеву вашего Гарнизона Дренора.",
+        "note_en": "Complete all mount training challenges at your Draenor Garrison Stables.",
+    },
 }
 
 FACTION_COORDS = {

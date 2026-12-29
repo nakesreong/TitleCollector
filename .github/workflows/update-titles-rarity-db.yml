@@ -1,0 +1,46 @@
+name: Update Data for Azeroth Title Rarity DB (Twice Weekly)
+
+on:
+  schedule:
+    - cron: "40 8 * * 0,4,5"
+  workflow_dispatch:
+
+jobs:
+  update-titles-rarity:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Fetch latest Data for Azeroth title rarity snapshot
+        run: python3 tools/update_dfa_titles_rarity.py
+
+      - name: Commit updated Libs/TitlesDB-1.0/TitlesDB-1.0.lua if changed
+        run: |
+          if git diff --quiet Libs/TitlesDB-1.0/TitlesDB-1.0.lua; then
+            echo "No changes in Libs/TitlesDB-1.0/TitlesDB-1.0.lua"
+            exit 0
+          fi
+          MINOR=$(grep -oP 'local MAJOR, MINOR = "TitlesDB-1\.0", \K\d+' Libs/TitlesDB-1.0/TitlesDB-1.0.lua || echo "latest")
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Libs/TitlesDB-1.0/TitlesDB-1.0.lua
+          git commit -m "chore(db): update Data for Azeroth title rarity DB (TitlesDB-1.0 v${MINOR})"
+          git push origin HEAD:main
+          if git show-ref --verify --quiet refs/remotes/origin/dev; then
+            git checkout -B dev origin/dev
+            git checkout main -- Libs/TitlesDB-1.0/TitlesDB-1.0.lua
+            if ! git diff --staged --quiet; then
+              git commit -m "chore(db): sync Data for Azeroth title rarity DB (TitlesDB-1.0 v${MINOR})"
+              git push origin dev
+            fi
+          fi
